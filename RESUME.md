@@ -27,7 +27,7 @@ Founding Engineer (Senior Staff). 16+ years building web applications in TypeScr
 ## Professional Experience
 
 ### Flex Technology Co. | Founding Engineer
-*May 2024 – Present*
+*May 2024 – October 2026*
 
 - Replaced the static HSA/FSA eligibility form with a checkout consultation flow driven by LLM dialogue.
 - Ran an A/B test of the checkout diagnosis flow and rolled out the winning variant: checkout conversion up 6.8%, disqualifications down 69%.
