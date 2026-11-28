@@ -50,6 +50,29 @@ body.convpdf-default-layout {
   max-width: 100%;
 }
 
+/* Header logo — hide the whole wrapper, not just the <img>.
+
+   dwb.svg is one compound path with fill="#ffffff" on a fill="none" root:
+   white ink on a transparent ground. On white paper it paints nothing, so the
+   PDF carries zero image XObjects (a black PNG dropped into the same markup
+   embeds fine — convpdf renders images, this file just draws no ink). The box
+   still takes up room: the first line of ink on page 1 sat 1.30in from the top
+   against the 12mm (0.47in) @page margin, so ~0.8in was blank. Hiding only the
+   img would leave the empty paragraph and its margins behind, so hide the
+   paragraph too. convpdf wraps a lone image in <p class="image-paragraph">.
+
+   Check after any change to the markup or template:
+     convpdf david-barratt.md -o /tmp/x.pdf --css styles/resume.css -p letter
+   first ink on page 1 should land near 0.5in, not 1.3in.
+
+   To show the logo again, give the SVG a dark fill at the source. CSS cannot
+   recolor the fill of an <img>-referenced SVG; filter: invert() is the only
+   in-CSS option and it still needs the file to paint something. */
+p.image-paragraph,
+p.image-paragraph img {
+  display: none;
+}
+
 /* Name — only larger element */
 h1 {
   font-size: 14pt;

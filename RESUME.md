@@ -75,7 +75,7 @@ Founding Engineer (Senior Staff). 16+ years building web applications in TypeScr
 
 - Shipped MediaWiki features that let Wikipedia users block email from specific users, issue partial blocks on pages/namespaces, and investigate users/IPs for harassment.
 - Wrote a GraphQL extension for MediaWiki to prove out distributed queries across all Wikimedia wikis.
-- Built and maintained Docker's official MediaWiki container image.
+- Built and maintained Docker's official MediaWiki container image, pulled 50M+ times.
 
 ### iHeartMedia | Software Engineer, RadioEdit Platform
 *January 2017 – May 2017*
