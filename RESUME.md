@@ -30,7 +30,7 @@ Founding Engineer (Senior Staff). 16+ years building web applications in TypeScr
 *May 2024 – October 2026*
 
 - Replaced the static HSA/FSA eligibility form with a checkout consultation flow driven by LLM dialogue.
-- Ran an A/B test of the checkout diagnosis flow and rolled out the winning variant: checkout conversion up 6.8%, disqualifications down 69%.
+- Ran an A/B test of the consultation flow's question wording and rolled out the winning variant: checkout conversion up 6.8%, disqualifications down 69%.
 - Designed and built a custom fee system that distributes fees proportionally across line items in the Rust backend, WooCommerce plugin, checkout, and merchant dashboard. Partners can attach arbitrary fees without breaking coupon discounting.
 - Kept payments correct through a 3× traffic step-up by fixing race conditions that double-charged or blocked customers: duplicate idempotency keys, a 3DS timing flaw, and expired checkouts on backgrounded tabs.
 - Built the consumer portal where HSA/FSA cardholders manage orders, receipts, invoices, refunds, and Letters of Medical Necessity. Portal users repurchased within 60 days at 19.1%, against 12.2% for non-portal buyers.
