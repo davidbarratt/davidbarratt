@@ -22,7 +22,7 @@ body.convpdf-default-layout {
      forcing it off with font-feature-settings makes Chromium emit Type 3
      fonts instead, which is worse for ATS. Any font added here must pass the
      extraction check below first:
-       convpdf x.md -o /tmp/x.pdf -f letter && python3 -c "import pypdf;\
+       convpdf x.md -o /tmp/x.pdf -p letter && python3 -c "import pypdf;\
      t=''.join(p.extract_text() for p in pypdf.PdfReader('/tmp/x.pdf').pages);\
      print([c for c in t if 0xE000<=ord(c)<=0xF8FF])"
      Must print []. */
@@ -36,7 +36,7 @@ body.convpdf-default-layout {
      embedding (verified: same BaseFont set, no Type 3), so the earlier
      .case-glyph warning does NOT apply here — that regression came from forcing
      Inter's features off, not from this. Confirm after any font/template change:
-       convpdf david-barratt.md -o /tmp/x.pdf -c styles/resume.css -f letter && \
+       convpdf david-barratt.md -o /tmp/x.pdf --css styles/resume.css -p letter && \
        python3 -c "import subprocess;t=subprocess.run(['markitdown','/tmp/x.pdf'],\
        capture_output=True,text=True).stdout;print([hex(ord(c)) for c in sorted(set(t)) if ord(c)>127])"
      Must print []. Also spot-check that "Staff Software Engineer" is present
@@ -86,7 +86,10 @@ h1 {
 h2 {
   font-size: 10pt;
   font-weight: 700;
-  margin: 10pt 0 3pt 0;
+  /* 10pt top margin stranded the EDUCATION section alone on page 3 with only
+     ~0.5in of slack left at the foot of page 2. 7pt reclaims ~0.33in over the
+     8 section headers without visibly loosening the rhythm. */
+  margin: 7pt 0 3pt 0;
   padding-bottom: 2pt;
   border-bottom: 1.5pt solid #2563eb;
   text-transform: uppercase;
@@ -126,7 +129,8 @@ ul {
 }
 
 li {
-  margin: 1.5pt 0;
+  /* 1.5pt → 1.25pt: another ~0.15in over ~45 bullets, same reason as h2 above. */
+  margin: 1.25pt 0;
 }
 
 strong {
