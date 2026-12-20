@@ -8,7 +8,7 @@ Orlando, Florida, United States
 
 ## Professional Summary
 
-Founding Engineer (Senior Staff). 16+ years building web applications in TypeScript, React/Next.js, Node.js, PHP/Drupal, and cloud infrastructure (Docker, CI/CD, edge caching). Cut latency 80%, saved $380K/year in infrastructure costs, and lifted checkout conversion 6.8% on products serving millions of users. MBA Candidate (Expected 2027) with a Graduate Certificate in Entrepreneurship.
+Founding Engineer (Senior Staff). 16+ years building web applications in TypeScript, React/Next.js, Node.js, PHP/Drupal, and cloud infrastructure (Docker, CI/CD, edge caching). Cut latency 80%, saved $380K/year in infrastructure costs, and lifted checkout conversion 6.8% on products serving millions of users. MBA (expected May 2027) with a Graduate Certificate in Entrepreneurship.
 
 ## Technical Skills
 
@@ -109,6 +109,6 @@ Founding Engineer (Senior Staff). 16+ years building web applications in TypeScr
 
 ## Education
 
-- **Master of Business Administration** - University of Central Florida (May 2027)
+- **Master of Business Administration** - University of Central Florida (Expected May 2027)
 - **Graduate Certificate in Entrepreneurship** - University of Central Florida (May 2020)
 - **Bachelor of Arts in Digital Media** - University of Central Florida (May 2011)
