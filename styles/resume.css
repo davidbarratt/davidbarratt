@@ -1,51 +1,65 @@
-/* Compact resume styling — consistent, readable */
+/* Compact resume styling with locally bundled Lato. */
+
+/*
+ * Lato is from the official google/fonts repository (SIL OFL 1.1).
+ * Source: https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/lato
+ * License: styles/fonts/OFL.txt
+ */
+@font-face {
+  font-family: "Lato";
+  src: url("fonts/Lato-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("fonts/Lato-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("fonts/Lato-SemiBold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("fonts/Lato-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+}
 
 @page {
   size: letter;
   margin: 12mm 10mm;
+  @bottom-center {
+    font-family: "Lato", Arial, sans-serif;
+  }
 }
 
-/* convpdf prints its own classes on <body> (class="markdown-body
-   convpdf-default-layout") and the template styles that class, so a bare
-   `body {}` rule loses the cascade and its font-size / line-height / color are
-   silently ignored (rendered at 1.6 leading instead of the 1.35 set here).
-   Matching the classes makes these declarations win. */
+/*
+ * Match convpdf's body classes so these compact print styles win the cascade.
+ * Keep the local Lato stack and disable ligatures: Chromium can otherwise
+ * write ligature or private-use codepoints into the PDF text layer, which
+ * makes ATS extraction unreliable. Verify the generated PDF after font changes.
+ */
 body,
 body.markdown-body,
 body.convpdf-default-layout {
-  /* Do NOT add "Inter" back to this stack. Inter is not installed here (the
-     stack always resolved to DejaVu Sans), and on machines where it *is*
-     installed Chromium writes Inter's `.case` punctuation glyphs
-     (hyphen.case, parenleft.case, endash.case...) into the PDF ToUnicode map
-     as their PUA codepoints U+E080..U+E09F — the PDF looks perfect but its
-     text layer extracts "(AWS)" and "May 2024 – Present" as garbage, and
-     forcing it off with font-feature-settings makes Chromium emit Type 3
-     fonts instead, which is worse for ATS. Any font added here must pass the
-     extraction check below first:
-       convpdf x.md -o /tmp/x.pdf -p letter && python3 -c "import pypdf;\
-     t=''.join(p.extract_text() for p in pypdf.PdfReader('/tmp/x.pdf').pages);\
-     print([c for c in t if 0xE000<=ord(c)<=0xF8FF])"
-     Must print []. */
-  /* Do NOT remove the ligature block below. DejaVu Sans applies liga/clig by
-     default in Chromium, so ff / fi / fl / ffi are written into the PDF ToUnicode
-     map as U+FB00..U+FB03: "Staff" extracts as "Staﬀ" and an ATS doing exact
-     string matching never sees the target job title, "conflicting",
-     "retrofitting", "defines", etc. — silently undoing the resume's ASCII
-     normalisation at the file layer. font-variant-ligatures suppresses the
-     substitution at the CSS level and keeps the normal Type0 / CIDFontType2
-     embedding (verified: same BaseFont set, no Type 3), so the earlier
-     .case-glyph warning does NOT apply here — that regression came from forcing
-     Inter's features off, not from this. Confirm after any font/template change:
-       convpdf david-barratt.md -o /tmp/x.pdf --css styles/resume.css -p letter && \
-       python3 -c "import subprocess;t=subprocess.run(['markitdown','/tmp/x.pdf'],\
-       capture_output=True,text=True).stdout;print([hex(ord(c)) for c in sorted(set(t)) if ord(c)>127])"
-     Must print []. Also spot-check that "Staff Software Engineer" is present
-     verbatim in the extracted text. */
   font-variant-ligatures: none;
   font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
-  font-family: sans-serif;
+  font-family: "Lato", Arial, sans-serif;
   font-size: 9pt;
   line-height: 1.35;
+  font-size-adjust: from-font;
   color: #1a1a1a;
   max-width: 100%;
 }
@@ -73,7 +87,17 @@ p.image-paragraph img {
   display: none;
 }
 
-/* Name — only larger element */
+/* Keep headings on the same local font as the body. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Lato", Arial, sans-serif;
+}
+
+/* Name */
 h1 {
   font-size: 14pt;
   font-weight: 700;
